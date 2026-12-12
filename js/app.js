@@ -16,9 +16,10 @@ const rightEye = document.querySelector("#rightEye");
 const wishInput = document.querySelector("#wish span");
 const wishButton = document.querySelector("#wish img");
 const colorSelector = document.querySelector("#colorSelector");
-const hamburgerIcon = document.querySelector("#hamburger");
+const helpButton = document.querySelector("#helpButton");
+const helpDialog = document.querySelector("#helpDialog");
+const helpBackdrop = document.querySelector("#helpBackdrop");
 const shareButton = document.querySelector("#shareButton");
-const sidebar = document.querySelector("#info");
 let eyeStatus;
 
 /* --------------------------------------------------------------------------------------------------
@@ -37,10 +38,6 @@ function changeColor(ev) {
 	daruma.src = "svg/daruma-" + ev.currentTarget.value + ".svg";
 	localStorage.setItem("Daruma_colorIndex", ev.currentTarget.selectedIndex);
 	localStorage.setItem("Daruma_color", ev.currentTarget.value);
-}
-
-function toggleNav() {
-	sidebar.classList.toggle("open");
 }
 
 function hideText() {
@@ -95,15 +92,6 @@ function loadStoredValues() {
 
 	const color = localStorage.getItem("Daruma_color") || "red";
 	daruma.src = "svg/daruma-" + color + ".svg";
-
-	if (localStorage.getItem("Daruma_visited") !== "yes") {
-		openSidebar();
-	}
-}
-
-function openSidebar() {
-	hamburgerIcon.checked = true;
-	sidebar.classList.add("open");
 }
 
 async function share() {
@@ -131,13 +119,16 @@ function init() {
 	wishInput.addEventListener("focus", showTextOnFocus, false);
 	wishButton.addEventListener("click", hideText, false);
 	colorSelector.addEventListener("change", changeColor, false);
-	hamburgerIcon.addEventListener("click", toggleNav, false);
+	helpButton.addEventListener("click", () => {
+		helpDialog.showModal();
+	});
+	helpBackdrop.addEventListener("click", () => {
+		helpDialog.close();
+	});
 	if (typeof navigator.share === "function") {
 		shareButton.hidden = false;
 		shareButton.addEventListener("click", share, false);
 	}
-
-	localStorage.setItem("Daruma_visited", "yes");
 
 	initServiceWorker({
 		useServiceWorker: USE_SERVICE_WORKER,

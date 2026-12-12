@@ -7,7 +7,8 @@
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-title" content="Daruma">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black">
-	<meta name="theme-color" content="#f2f2d9" />
+	<meta name="theme-color" content="hsl(50, 23%, 74%)" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="hsl(33, 6%, 25%)" media="(prefers-color-scheme: dark)">
 	<meta name="description" content="Set a goal, fill in one eye of your digital Daruma to get started, and fill in the second when you reach it.">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Your Digital Daruma">
@@ -32,12 +33,7 @@
 
 <body>
 	<header>
-		<input type="checkbox" id="hamburger">
-		<label for="hamburger" class="hamburger">
-			<span class="line"></span>
-			<span class="line"></span>
-			<span class="line"></span>
-		</label>
+		<button type="button" id="helpButton">How it works</button>
 		<button type="button" id="shareButton" hidden>
 			<img src="svg/share.svg" alt="Share Daruma" width="50" height="50">
 		</button>
@@ -59,29 +55,32 @@
 		</div>
 		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" alt="Show or hide your goal" width="40" height="40"></div>
 	</main>
-	<aside id="info">
-		<h2>What is a Daruma?</h2>
-		<p>A Daruma is a traditional Japanese good-luck doll meant to support you as you work toward a goal.
-			Modeled after Bodhidharma, the founder of Zen Buddhism, the Daruma symbolizes persistence, focus, and determination.
-			Its round shape, steady expression, and wide-open eyes remind you to stay focused on what matters.</p>
-		<h2>How it works</h2>
-		<ol>
-			<li>Choose a color. Each color has its own meaning, so choose one that fits your wish.</li>
-			<li>Set a goal. Write down your wish or what you want to achieve.</li>
-			<li>Fill in one eye to mark your commitment.</li>
-			<li>Keep your Daruma somewhere you'll see it every day, such as on your desk or as your browser's homepage.</li>
-			<li>Once your wish comes true or you reach your goal, fill in the second eye to complete your Daruma.</li>
-		</ol>
-		<p>Your Daruma is a daily reminder to keep going and stay focused on your goal.</p>
-	</aside>
+	<dialog id="helpDialog">
+		<div id="helpBackdrop"></div>
+		<section class="help-panel">
+			<h2 tabindex="-1" autofocus>What is a Daruma?</h2>
+			<p>A Daruma is a traditional Japanese good-luck doll meant to support you as you work toward a goal.
+				Modeled after Bodhidharma, the founder of Zen Buddhism, the Daruma symbolizes persistence, focus, and determination.
+				Its round shape, steady expression, and wide-open eyes remind you to stay focused on what matters.</p>
+			<h2>How it works</h2>
+			<ol>
+				<li>Choose a color. Each color has its own meaning, so choose one that fits your wish.</li>
+				<li>Set a goal. Write down your wish or what you want to achieve.</li>
+				<li>Fill in one eye to mark your commitment.</li>
+				<li>Keep your Daruma somewhere you'll see it every day, such as on your desk or as your browser's homepage.</li>
+				<li>Once your wish comes true or you reach your goal, fill in the second eye to complete your Daruma.</li>
+			</ol>
+			<p>Your Daruma is a daily reminder to keep going and stay focused on your goal.</p>
+			<form method="dialog">
+				<button type="submit">Close</button>
+			</form>
+		</section>
+	</dialog>
 	<footer>
-		<div>
-			<p>hand crafted with &hearts;</p>
-			<p>Icon: <a href="https://www.vecteezy.com/free-vector/world">World Vectors by Vecteezy</a></p>
-		</div>
-		<div><a href="https://www.threads.net/@tehes83"><img src="svg/threads.svg" width="40px" height="40"
-					alt="Threads"></a><a href="https://github.com/tehes"><img src="svg/github.svg" width="40px"
-					height="40" alt="GitHub"></a></div>
+		<p>made by Tehes</p>
+		<div><a href="https://www.threads.net/@tehes83"><img src="svg/threads.svg" width="24" height="24"
+					alt="Threads"></a><a href="https://github.com/tehes"><img src="svg/github.svg" width="24"
+					height="24" alt="GitHub"></a></div>
 	</footer>
 	<script type="module" src="./js/app.js"></script>
 </body>
