@@ -224,7 +224,7 @@ WISH
 }
 
 #wish span:empty::before {
-    content: "Schreibe dein Ziel oder deinen Wunsch hier auf";
+    content: "Write your goal or wish here";
 }
 
 /*

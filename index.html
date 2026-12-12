@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
@@ -8,11 +8,12 @@
 	<meta name="apple-mobile-web-app-title" content="Daruma">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black">
 	<meta name="theme-color" content="#f2f2d9" />
-	<meta property="og:title" content="Dein digitaler Daruma">
-	<meta property="og:description" content="Fokussiere dich auf deine Ziele mit deinem digitalen Glücksbringer!">
+	<meta name="description" content="Set a goal, fill in one eye of your digital Daruma to get started, and fill in the second when you reach it.">
+	<meta property="og:title" content="Your Digital Daruma">
+	<meta property="og:description" content="Set a goal, fill in one eye of your digital Daruma to get started, and fill in the second when you reach it.">
 	<meta property="og:image" content="icons/180x180.png">
 
-	<title>Dein digitaler Daruma</title>
+	<title>Your Digital Daruma</title>
 
 	<link rel="apple-touch-icon" href="icons/180x180.png" />
 	<link rel="shortcut icon" href="icons/favicon.png">
@@ -34,56 +35,50 @@
 			<span class="line"></span>
 			<span class="line"></span>
 		</label>
-		<img src="svg/share.svg" alt="Share Icon" width="50px" height="50px">
+		<img src="svg/share.svg" alt="Share Daruma" width="50px" height="50px">
 	</header>
 	<main>
 		<select id="colorSelector" name="color">
-			<option value="red">Rot: Allgemeine Glückwünsche</option>
-			<option value="white">Weiß: Talent, Fortschritt</option>
-			<option value="yellow">Gelb: Freude</option>
-			<option value="green">Grün: Gesundheit, Sicherheit</option>
-			<option value="pink">Rosa: Liebe, Heirat</option>
-			<option value="gold">Gold: Geld, Glück</option>
-			<option value="black">Schwarz: Wohlstand, Schutz vor Bösem</option>
+			<option value="red">Red: Good luck</option>
+			<option value="white">White: Talent, progress</option>
+			<option value="yellow">Yellow: Joy</option>
+			<option value="green">Green: Health, safety</option>
+			<option value="pink">Pink: Love, marriage</option>
+			<option value="gold">Gold: Wealth, good fortune</option>
+			<option value="black">Black: Prosperity, protection from evil</option>
 		</select>
 		<div id="daruma">
-			<img src="svg/daruma-red.svg" alt="Daruma-Illustration">
+			<img src="svg/daruma-red.svg" alt="Daruma doll">
 			<div id="leftEye"></div>
 			<div id="rightEye"></div>
 		</div>
-		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" width="40" height="40"></div>
+		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" alt="Show or hide your goal" width="40" height="40"></div>
 	</main>
 	<aside id="info">
-		<h2>Was ist ein Daruma</h2>
-		<p>Ein Daruma ist ein traditioneller japanischer Glücksbringer, der dich auf deinem Weg zu einem Ziel
-			unterstützen soll. Inspiriert vom Aussehen Bodhidharmas, dem Gründer des Zen-Buddhismus, symbolisiert der
-			Daruma Beharrlichkeit, Fokus und Durchhaltevermögen. Seine markante Erscheinung – rund, mit einem unbewegten
-			Gesichtsausdruck und offenen Augen – erinnert daran, sich auf das Wesentliche zu konzentrieren.</p>
-		<h2>Wie es funktioniert</h2>
+		<h2>What is a Daruma?</h2>
+		<p>A Daruma is a traditional Japanese good-luck doll meant to support you as you work toward a goal.
+			Modeled after Bodhidharma, the founder of Zen Buddhism, the Daruma symbolizes persistence, focus, and determination.
+			Its round shape, steady expression, and wide-open eyes remind you to stay focused on what matters.</p>
+		<h2>How it works</h2>
 		<ol>
-			<li>Wähle deine Farbe: Jede Farbe hat eine eigene Bedeutung – entscheide, welche zu deinem Wunsch passt.
-			</li>
-			<li>Setze ein Ziel: Formuliere deinen Wunsch oder das Ziel, das du erreichen möchtest.</li>
-			<li>Male ein Auge aus: Gib dem Daruma eines seiner Augen, um deine Entschlossenheit zu symbolisieren.</li>
-			<li>Platziere ihn sichtbar: Stelle den Daruma an einen Ort, an dem er dich täglich an dein Ziel erinnert –
-				zum Beispiel auf deinem Schreibtisch oder als Startseite deines Browsers.</li>
-			<li>Erreiche dein Ziel: Sobald du deinen Wunsch erfüllt oder dein Ziel erreicht hast, vervollständige den
-				Daruma, indem du auch das zweite Auge ausmalst.
-			</li>
+			<li>Choose a color. Each color has its own meaning, so choose one that fits your wish.</li>
+			<li>Set a goal. Write down your wish or what you want to achieve.</li>
+			<li>Fill in one eye to mark your commitment.</li>
+			<li>Keep your Daruma somewhere you'll see it every day, such as on your desk or as your browser's homepage.</li>
+			<li>Once your wish comes true or you reach your goal, fill in the second eye to complete your Daruma.</li>
 		</ol>
-		<p>Der Daruma ist mehr als ein Glücksbringer – er ist ein täglicher Begleiter, der dich ermutigt, dranzubleiben
-			und deine Ziele nicht aus den Augen zu verlieren.</p>
+		<p>Your Daruma is a daily reminder to keep going and stay focused on your goal.</p>
 	</aside>
 	<aside id="shareSheet">
 		<a href="https://www.facebook.com/sharer.php?u=https://tehes.github.io/daruma/"><img src="svg/facebook.svg"
-				width="40" height="40"></a>
+					width="40" height="40" alt="Share on Facebook"></a>
 		<a href="https://twitter.com/intent/tweet?url=https://tehes.github.io/daruma/"><img src="svg/twitter.svg"
-				width="40" height="40"></a>
+					width="40" height="40" alt="Share on X"></a>
 		<a href="https://www.linkedin.com/shareArticle?mini=true&url=https://tehes.github.io/daruma/"><img
-				src="svg/linkedin.svg" width="40" height="40"></a>
+					src="svg/linkedin.svg" width="40" height="40" alt="Share on LinkedIn"></a>
 		<a
-			href=" mailto:?subject=Ich%20m%C3%B6chte%20dir%20diesen%20Daruma%20schenken&body=https%3A%2F%2Ftehes.github.io%2Fdaruma%2F "><img
-				src="svg/email.svg" width="40" height="40"></a>
+			href="mailto:?subject=This%20Daruma%20is%20for%20you&amp;body=https%3A%2F%2Ftehes.github.io%2Fdaruma%2F"><img
+					src="svg/email.svg" width="40" height="40" alt="Share by email"></a>
 	</aside>
 	<footer>
 		<div>
@@ -91,8 +86,8 @@
 			<p>Icon: <a href="https://www.vecteezy.com/free-vector/world">World Vectors by Vecteezy</a></p>
 		</div>
 		<div><a href="https://www.threads.net/@tehes83"><img src="svg/threads.svg" width="40px" height="40"
-					alt="Twitter Logo"></a><a href="https://github.com/tehes"><img src="svg/github.svg" width="40px"
-					height="40" alt="Github Logo"></a></div>
+					alt="Threads"></a><a href="https://github.com/tehes"><img src="svg/github.svg" width="40px"
+					height="40" alt="GitHub"></a></div>
 	</footer>
 	<script type="module" src="./js/app.js"></script>
 </body>

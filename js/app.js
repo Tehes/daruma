@@ -101,9 +101,9 @@ function openSidebar() {
 function share() {
     if (navigator.share) {
         navigator.share({
-            title: "Dein digitaler Daruma",
+            title: "Your Digital Daruma",
             url: "https://tehes.github.io/daruma/",
-            text: "Ich möchte dir diesen Daruma schenken."
+            text: "This Daruma is for you."
         })
     } else {
         shareSheet.classList.toggle("show");
