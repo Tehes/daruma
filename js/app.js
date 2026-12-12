@@ -1,138 +1,156 @@
 /* --------------------------------------------------------------------------------------------------
+Imports
+---------------------------------------------------------------------------------------------------*/
+import { initServiceWorker } from "./service-worker-registration.js";
+
+/* --------------------------------------------------------------------------------------------------
 Variables
 ---------------------------------------------------------------------------------------------------*/
-var daruma = document.querySelector("#daruma img");
-var leftEye = document.querySelector("#leftEye");
-var rightEye = document.querySelector("#rightEye");
-var wishInput = document.querySelector("#wish span");
-var wishButton = document.querySelector("#wish img");
-var colorSelector = document.querySelector("#colorSelector");
-var hamburgerIcon = document.querySelector("#hamburger");
-var shareIcon = document.querySelector("header img");
-var sidebar = document.querySelector("#info");
-var shareSheet = document.querySelector("#shareSheet");
-var eyeStatus;
+const USE_SERVICE_WORKER = false;
+const SERVICE_WORKER_VERSION = "2026-12-12-v1";
+const AUTO_RELOAD_ON_SW_UPDATE = false;
+
+const daruma = document.querySelector("#daruma img");
+const leftEye = document.querySelector("#leftEye");
+const rightEye = document.querySelector("#rightEye");
+const wishInput = document.querySelector("#wish span");
+const wishButton = document.querySelector("#wish img");
+const colorSelector = document.querySelector("#colorSelector");
+const hamburgerIcon = document.querySelector("#hamburger");
+const shareButton = document.querySelector("#shareButton");
+const sidebar = document.querySelector("#info");
+let eyeStatus;
 
 /* --------------------------------------------------------------------------------------------------
 functions
 ---------------------------------------------------------------------------------------------------*/
 function paintEye(ev) {
-    ev.currentTarget.classList.toggle("visible");
-    localStorage.setItem("Daruma_" + ev.currentTarget.id, ev.currentTarget.className);
+	ev.currentTarget.classList.toggle("visible");
+	localStorage.setItem("Daruma_" + ev.currentTarget.id, ev.currentTarget.className);
 }
 
 function saveWish(ev) {
-    localStorage.setItem("Daruma_wish", ev.currentTarget.textContent);
+	localStorage.setItem("Daruma_wish", ev.currentTarget.textContent);
 }
 
 function changeColor(ev) {
-    daruma.src = "svg/daruma-" + ev.currentTarget.value + ".svg";
-    localStorage.setItem("Daruma_colorIndex", ev.currentTarget.selectedIndex);
-    localStorage.setItem("Daruma_color", ev.currentTarget.value);
+	daruma.src = "svg/daruma-" + ev.currentTarget.value + ".svg";
+	localStorage.setItem("Daruma_colorIndex", ev.currentTarget.selectedIndex);
+	localStorage.setItem("Daruma_color", ev.currentTarget.value);
 }
 
 function toggleNav() {
-    sidebar.classList.toggle("open");
+	sidebar.classList.toggle("open");
 }
 
 function hideText() {
-    eyeStatus = (eyeStatus === "on") ? "off" : "on";
-    wishInput.classList.toggle("hide");
-    wishButton.src = "svg/eye-" + eyeStatus + ".svg";
+	eyeStatus = (eyeStatus === "on") ? "off" : "on";
+	wishInput.classList.toggle("hide");
+	wishButton.src = "svg/eye-" + eyeStatus + ".svg";
 
-    if (eyeStatus === "off") {
-        let originalText = wishInput.textContent;
-        wishInput.setAttribute("data-original-text", originalText);
-        let obfuscatedText = originalText.replace(/\S/g, "•");
-        wishInput.textContent = obfuscatedText;
+	if (eyeStatus === "off") {
+		const originalText = wishInput.textContent;
+		wishInput.setAttribute("data-original-text", originalText);
+		const obfuscatedText = originalText.replace(/\S/g, "•");
+		wishInput.textContent = obfuscatedText;
 
-        localStorage.setItem("Daruma_wish", originalText);
-    } else {
-        let originalText = wishInput.getAttribute("data-original-text");
-        wishInput.textContent = originalText || '';
-        wishInput.removeAttribute("data-original-text");
-    }
+		localStorage.setItem("Daruma_wish", originalText);
+	} else {
+		const originalText = wishInput.getAttribute("data-original-text");
+		wishInput.textContent = originalText || "";
+		wishInput.removeAttribute("data-original-text");
+	}
 
-    localStorage.setItem("Daruma_eyeStatus", eyeStatus);
+	localStorage.setItem("Daruma_eyeStatus", eyeStatus);
 }
 
 function showTextOnFocus() {
-    if (eyeStatus === "off") {
-        let originalText = wishInput.getAttribute("data-original-text");
-        wishInput.textContent = originalText || '';
-        wishInput.removeAttribute("data-original-text");
-        wishButton.src = "svg/eye-on.svg";
+	if (eyeStatus === "off") {
+		const originalText = wishInput.getAttribute("data-original-text");
+		wishInput.textContent = originalText || "";
+		wishInput.removeAttribute("data-original-text");
+		wishButton.src = "svg/eye-on.svg";
 
-        eyeStatus = "on";
-        localStorage.setItem("Daruma_eyeStatus", eyeStatus);
-    }
+		eyeStatus = "on";
+		localStorage.setItem("Daruma_eyeStatus", eyeStatus);
+	}
 }
 
 function loadStoredValues() {
-    let savedWish = localStorage.getItem("Daruma_wish") || '';
-    wishInput.textContent = savedWish;
+	const savedWish = localStorage.getItem("Daruma_wish") || "";
+	wishInput.textContent = savedWish;
 
-    eyeStatus = localStorage.getItem("Daruma_eyeStatus") || 'on';
-    if (eyeStatus === "off") {
-        wishInput.setAttribute("data-original-text", savedWish);
+	eyeStatus = localStorage.getItem("Daruma_eyeStatus") || "on";
+	if (eyeStatus === "off") {
+		wishInput.setAttribute("data-original-text", savedWish);
 
-        let obfuscatedText = savedWish.replace(/\S/g, "•");
-        wishInput.textContent = obfuscatedText;
-    }
-    wishButton.src = "svg/eye-" + eyeStatus + ".svg";
+		const obfuscatedText = savedWish.replace(/\S/g, "•");
+		wishInput.textContent = obfuscatedText;
+	}
+	wishButton.src = "svg/eye-" + eyeStatus + ".svg";
 
-    leftEye.className = localStorage.getItem("Daruma_leftEye") || '';
-    rightEye.className = localStorage.getItem("Daruma_rightEye") || '';
-    colorSelector.selectedIndex = localStorage.getItem("Daruma_colorIndex") || 0;
+	leftEye.className = localStorage.getItem("Daruma_leftEye") || "";
+	rightEye.className = localStorage.getItem("Daruma_rightEye") || "";
+	colorSelector.selectedIndex = localStorage.getItem("Daruma_colorIndex") || 0;
 
-    var color = localStorage.getItem("Daruma_color") || 'red';
-    daruma.src = "svg/daruma-" + color + ".svg";
+	const color = localStorage.getItem("Daruma_color") || "red";
+	daruma.src = "svg/daruma-" + color + ".svg";
 
-    if (localStorage.getItem("Daruma_visited") !== "yes") {
-        openSidebar();
-    }
+	if (localStorage.getItem("Daruma_visited") !== "yes") {
+		openSidebar();
+	}
 }
 
 function openSidebar() {
-    hamburgerIcon.checked = true;
-    sidebar.classList.add("open");
+	hamburgerIcon.checked = true;
+	sidebar.classList.add("open");
 }
 
-function share() {
-    if (navigator.share) {
-        navigator.share({
-            title: "Your Digital Daruma",
-            url: "https://tehes.github.io/daruma/",
-            text: "This Daruma is for you."
-        })
-    } else {
-        shareSheet.classList.toggle("show");
-    }
+async function share() {
+	try {
+		await navigator.share({
+			title: "Your Digital Daruma",
+			url: "https://tehes.github.io/daruma/",
+			text: "This Daruma is for you.",
+		});
+	} catch (error) {
+		if (error.name !== "AbortError") {
+			console.warn("Could not share Daruma:", error);
+		}
+	}
 }
-
 
 function init() {
-    loadStoredValues();
+	loadStoredValues();
 
-    document.addEventListener("touchstart", function() {}, false);
+	document.addEventListener("touchstart", function () {}, false);
 
-    leftEye.addEventListener("click", paintEye, false);
-    rightEye.addEventListener("click", paintEye, false);
-    wishInput.addEventListener("blur", saveWish, false);
-    wishInput.addEventListener("focus", showTextOnFocus, false);
-    wishButton.addEventListener("click", hideText, false);
-    colorSelector.addEventListener("change", changeColor, false);
-    hamburgerIcon.addEventListener("click", toggleNav, false);
-    shareIcon.addEventListener("click", share, false);
+	leftEye.addEventListener("click", paintEye, false);
+	rightEye.addEventListener("click", paintEye, false);
+	wishInput.addEventListener("blur", saveWish, false);
+	wishInput.addEventListener("focus", showTextOnFocus, false);
+	wishButton.addEventListener("click", hideText, false);
+	colorSelector.addEventListener("change", changeColor, false);
+	hamburgerIcon.addEventListener("click", toggleNav, false);
+	if (typeof navigator.share === "function") {
+		shareButton.hidden = false;
+		shareButton.addEventListener("click", share, false);
+	}
 
-    localStorage.setItem("Daruma_visited", "yes");
+	localStorage.setItem("Daruma_visited", "yes");
+
+	initServiceWorker({
+		useServiceWorker: USE_SERVICE_WORKER,
+		serviceWorkerVersion: SERVICE_WORKER_VERSION,
+		autoReloadOnSwUpdate: AUTO_RELOAD_ON_SW_UPDATE,
+	});
 }
 
 /* --------------------------------------------------------------------------------------------------
 public members, exposed with return statement
 ---------------------------------------------------------------------------------------------------*/
-window.app = {
-    init
+globalThis.app = {
+	init,
 };
 
-app.init();
+globalThis.app.init();

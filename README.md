@@ -28,3 +28,17 @@ Anonymous usage statistics are collected via Umami Analytics, but no personal da
 - SVG assets for the Daruma and UI icons
 - Browser localStorage for persistence
 - Web Share API when available
+
+## License and usage
+
+This project is source-available, not open source.
+
+You may view and modify the code for personal, educational, and non-commercial purposes.
+
+If you publicly redistribute this project or a modified version of it, you must:
+
+- link to the original project repository
+- include a visible attribution to the original project and author, where technically and contextually appropriate
+- clearly mark your version as modified and unofficial
+
+Commercial use, paid hosting, resale, and misleading rebranding are not allowed without prior written permission.
