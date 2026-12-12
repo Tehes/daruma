@@ -1,7 +1,7 @@
 # Daruma – A Digital Goal Reminder
 
 Daruma is a minimalist web app that turns a simple goal-setting ritual into a digital experience.
-The app runs directly in the browser at https://tehes.github.io/daruma/.
+The app runs directly in the browser at [ttps://tehes.github.io/daruma/](https://tehes.github.io/daruma/).
 
 ## What a Daruma is
 
