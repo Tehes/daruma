@@ -7,8 +7,8 @@
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-title" content="Daruma">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black">
-	<meta name="theme-color" content="hsl(50, 23%, 74%)" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="hsl(33, 6%, 25%)" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#282421" media="(prefers-color-scheme: dark)">
 	<meta name="description" content="Set a goal, fill in one eye of your digital Daruma to get started, and fill in the second when you reach it.">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Your Digital Daruma">
@@ -22,9 +22,6 @@
 	<link rel="icon" href="icons/favicon.png" sizes="32x32" type="image/png">
 	<link rel="icon" href="icons/favicon.svg" sizes="any" type="image/svg+xml">
 	<link rel="manifest" href="manifest.json">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Amatic+SC&family=Merriweather&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
 
 	<script defer src="https://cloud.umami.is/script.js"
@@ -35,25 +32,27 @@
 	<header>
 		<button type="button" id="helpButton">How it works</button>
 		<button type="button" id="shareButton" hidden>
-			<img src="svg/share.svg" alt="Share Daruma" width="50" height="50">
+			<img src="svg/share.svg" alt="Share Daruma" width="20" height="20">
 		</button>
 	</header>
 	<main>
-		<select id="colorSelector" name="color">
-			<option value="red">Red: Good luck</option>
-			<option value="white">White: Talent, progress</option>
-			<option value="yellow">Yellow: Joy</option>
-			<option value="green">Green: Health, safety</option>
-			<option value="pink">Pink: Love, marriage</option>
-			<option value="gold">Gold: Wealth, good fortune</option>
-			<option value="black">Black: Prosperity, protection from evil</option>
-		</select>
+		<div class="color-picker">
+			<select id="colorSelector" name="color">
+				<option value="red">Red: Good luck</option>
+				<option value="white">White: Talent, progress</option>
+				<option value="yellow">Yellow: Joy</option>
+				<option value="green">Green: Health, safety</option>
+				<option value="pink">Pink: Love, marriage</option>
+				<option value="gold">Gold: Wealth, good fortune</option>
+				<option value="black">Black: Prosperity, protection from evil</option>
+			</select>
+		</div>
 		<div id="daruma">
 			<img src="svg/daruma-red.svg" alt="Daruma doll">
 			<div id="leftEye"></div>
 			<div id="rightEye"></div>
 		</div>
-		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" alt="Show or hide your goal" width="40" height="40"></div>
+		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" alt="Show or hide your goal" width="44" height="44"></div>
 	</main>
 	<dialog id="helpDialog">
 		<div id="helpBackdrop"></div>
