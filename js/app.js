@@ -13,14 +13,14 @@ const AUTO_RELOAD_ON_SW_UPDATE = false;
 const daruma = document.querySelector("#daruma img");
 const leftEye = document.querySelector("#leftEye");
 const rightEye = document.querySelector("#rightEye");
-const wishInput = document.querySelector("#wish span");
-const wishButton = document.querySelector("#wish img");
+const wishInput = document.querySelector("#wishInput");
+const wishButton = document.querySelector("#wish button");
+const wishHiddenMessage = document.querySelector("#wish p");
 const colorSelector = document.querySelector("#colorSelector");
 const helpButton = document.querySelector("#helpButton");
 const helpDialog = document.querySelector("#helpDialog");
 const helpBackdrop = document.querySelector("#helpBackdrop");
 const shareButton = document.querySelector("#shareButton");
-let eyeStatus;
 
 /* --------------------------------------------------------------------------------------------------
 functions
@@ -30,8 +30,10 @@ function paintEye(ev) {
 	localStorage.setItem("Daruma_" + ev.currentTarget.id, ev.currentTarget.className);
 }
 
-function saveWish(ev) {
-	localStorage.setItem("Daruma_wish", ev.currentTarget.textContent);
+function saveWish() {
+	localStorage.setItem("Daruma_wish", wishInput.value);
+	localStorage.setItem("Daruma_eyeStatus", "on");
+	wishButton.hidden = wishInput.value.trim() === "";
 }
 
 function changeColor(ev) {
@@ -40,51 +42,23 @@ function changeColor(ev) {
 	localStorage.setItem("Daruma_color", ev.currentTarget.value);
 }
 
-function hideText() {
-	eyeStatus = (eyeStatus === "on") ? "off" : "on";
-	wishInput.classList.toggle("hide");
-	wishButton.src = "svg/eye-" + eyeStatus + ".svg";
-
-	if (eyeStatus === "off") {
-		const originalText = wishInput.textContent;
-		wishInput.setAttribute("data-original-text", originalText);
-		const obfuscatedText = originalText.replace(/\S/g, "•");
-		wishInput.textContent = obfuscatedText;
-
-		localStorage.setItem("Daruma_wish", originalText);
-	} else {
-		const originalText = wishInput.getAttribute("data-original-text");
-		wishInput.textContent = originalText || "";
-		wishInput.removeAttribute("data-original-text");
-	}
-
-	localStorage.setItem("Daruma_eyeStatus", eyeStatus);
+function setWishHidden(isHidden) {
+	wishInput.hidden = isHidden;
+	wishHiddenMessage.hidden = !isHidden;
+	wishButton.textContent = isHidden ? "Show" : "Hide";
 }
 
-function showTextOnFocus() {
-	if (eyeStatus === "off") {
-		const originalText = wishInput.getAttribute("data-original-text");
-		wishInput.textContent = originalText || "";
-		wishInput.removeAttribute("data-original-text");
-		wishButton.src = "svg/eye-on.svg";
-
-		eyeStatus = "on";
-		localStorage.setItem("Daruma_eyeStatus", eyeStatus);
-	}
+function toggleWishVisibility() {
+	const isHidden = !wishInput.hidden;
+	setWishHidden(isHidden);
+	localStorage.setItem("Daruma_eyeStatus", isHidden ? "off" : "on");
 }
 
 function loadStoredValues() {
-	const savedWish = localStorage.getItem("Daruma_wish") || "";
-	wishInput.textContent = savedWish;
-
-	eyeStatus = localStorage.getItem("Daruma_eyeStatus") || "on";
-	if (eyeStatus === "off") {
-		wishInput.setAttribute("data-original-text", savedWish);
-
-		const obfuscatedText = savedWish.replace(/\S/g, "•");
-		wishInput.textContent = obfuscatedText;
-	}
-	wishButton.src = "svg/eye-" + eyeStatus + ".svg";
+	wishInput.value = localStorage.getItem("Daruma_wish") || "";
+	const hasWish = wishInput.value.trim() !== "";
+	wishButton.hidden = !hasWish;
+	setWishHidden(hasWish && localStorage.getItem("Daruma_eyeStatus") === "off");
 
 	leftEye.className = localStorage.getItem("Daruma_leftEye") || "";
 	rightEye.className = localStorage.getItem("Daruma_rightEye") || "";
@@ -111,13 +85,13 @@ async function share() {
 function init() {
 	loadStoredValues();
 
+	// iOS Safari can require a touch listener to apply :active styles.
 	document.addEventListener("touchstart", function () {}, false);
 
 	leftEye.addEventListener("click", paintEye, false);
 	rightEye.addEventListener("click", paintEye, false);
-	wishInput.addEventListener("blur", saveWish, false);
-	wishInput.addEventListener("focus", showTextOnFocus, false);
-	wishButton.addEventListener("click", hideText, false);
+	wishInput.addEventListener("input", saveWish, false);
+	wishButton.addEventListener("click", toggleWishVisibility, false);
 	colorSelector.addEventListener("change", changeColor, false);
 	helpButton.addEventListener("click", () => {
 		helpDialog.showModal();
@@ -137,11 +111,4 @@ function init() {
 	});
 }
 
-/* --------------------------------------------------------------------------------------------------
-public members, exposed with return statement
----------------------------------------------------------------------------------------------------*/
-globalThis.app = {
-	init,
-};
-
-globalThis.app.init();
+init();

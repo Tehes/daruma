@@ -37,7 +37,7 @@
 	</header>
 	<main>
 		<div class="color-picker">
-			<select id="colorSelector" name="color">
+			<select id="colorSelector">
 				<option value="red">Red: Good luck</option>
 				<option value="white">White: Talent, progress</option>
 				<option value="yellow">Yellow: Joy</option>
@@ -52,7 +52,14 @@
 			<div id="leftEye"></div>
 			<div id="rightEye"></div>
 		</div>
-		<div id="wish"><span contenteditable></span><img src="svg/eye-on.svg" alt="Show or hide your goal" width="44" height="44"></div>
+		<div id="wish">
+			<div>
+				<label for="wishInput">My goal or wish</label>
+				<button type="button" hidden>Hide</button>
+			</div>
+			<textarea id="wishInput" rows="2" placeholder="e.g. Run 5 km without stopping"></textarea>
+			<p hidden>Goal hidden</p>
+		</div>
 	</main>
 	<dialog id="helpDialog">
 		<div id="helpBackdrop"></div>

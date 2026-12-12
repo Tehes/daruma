@@ -36,16 +36,6 @@ MEDIA QUERIES
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
 @media (max-width: 22rem) {
     #colorSelector {
         --picker-font-size: 0.8125rem;
@@ -53,16 +43,12 @@ MEDIA QUERIES
 }
 
 @media (hover: hover) {
-    :is(#helpButton, #shareButton, #helpDialog button, footer a):hover {
+    :is(#helpButton, #shareButton, #helpDialog button, #wish button, footer a):hover {
         background-color: var(--control-feedback);
     }
 
     #colorSelector:hover {
         border-color: var(--input-border);
-    }
-
-    #wish:hover {
-        background-color: var(--bg-input);
     }
 
     #daruma div:hover:not(.visible)::after {
@@ -343,41 +329,67 @@ WISH
 */
 #wish {
     width: min(100%, 26rem);
-    padding-inline: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    border-bottom: 1px solid var(--input-border);
+    padding: 0.5rem 0.875rem 0.75rem;
+    border: 1px solid var(--input-border);
+    border-radius: 0.75rem;
+    background-color: var(--bg-input);
 }
 
 #wish:focus-within {
-    background-color: var(--bg-input);
     border-color: var(--focus-color);
-    box-shadow: 0 1px var(--focus-color);
+    box-shadow: 0 0 0 1px var(--focus-color);
 }
 
-#wish img {
-    flex: none;
-    padding: 0.625rem;
-    filter: invert(var(--control-icon-invert));
+#wish > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--touch-size);
+}
+
+#wish label,
+#wish button {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+#wish button {
+    min-height: var(--touch-size);
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
     cursor: pointer;
 }
 
-#wish span {
-    flex: 1;
-    min-width: 0;
-    padding-block: 0.75rem;
+#wish textarea,
+#wish p {
+    min-height: 2.7em;
     font-family: var(--serif-font);
     font-size: clamp(1.125rem, 0.75rem + 2.25vw, 1.625rem);
     line-height: 1.35;
-    overflow-wrap: anywhere;
-    outline: none;
 }
 
-#wish span:empty::before {
-    content: "Write your goal or wish here";
+#wish textarea:not([hidden]) {
+    display: block;
+}
+
+#wish textarea {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline: none;
+    resize: vertical;
+}
+
+#wish textarea::placeholder,
+#wish p {
     color: var(--muted-color);
-    pointer-events: none;
+    opacity: 1;
 }
 
 /*
