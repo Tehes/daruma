@@ -11,7 +11,7 @@
     --control-feedback: #ede3d8;
     --help-backdrop: #211a15a6;
     --figure-shadow: #4a2d232b;
-    --page-gutter: clamp(1rem, 3vw, 2rem);
+    --page-gutter: 1rem;
     --touch-size: 2.75rem;
     --serif-font: Georgia, "Times New Roman", serif;
 }
@@ -33,12 +33,6 @@ MEDIA QUERIES
         --control-icon-invert: 81%;
         --control-feedback: #44392f;
         --figure-shadow: #0e090780;
-    }
-}
-
-@media (max-width: 22rem) {
-    #colorSelector {
-        --picker-font-size: 0.8125rem;
     }
 }
 
@@ -154,12 +148,12 @@ footer {
 
 main {
     margin-inline: var(--page-gutter);
-    padding-block: clamp(1rem, 4vmin, 3rem);
+    padding-block: 1rem;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: clamp(1.25rem, 3.5vmin, 2rem);
+    gap: 1.5rem;
     flex: 1 0 auto;
 }
 
@@ -172,7 +166,7 @@ BUTTONS
     min-height: var(--touch-size);
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--border-color);
-    border-radius: 1.5rem;
+    border-radius: 999px;
     background: transparent;
     color: inherit;
     font-size: 0.875rem;
@@ -190,7 +184,7 @@ HEADER
 -------------------------------------------------------------------
 */
 header {
-    padding-block: 0.875rem;
+    padding-block: 1rem;
 }
 
 #shareButton:not([hidden]) {
@@ -294,7 +288,7 @@ DARUMA
 #daruma div {
     position: absolute;
     top: 35%;
-    width: max(var(--touch-size), 11%);
+    width: max(var(--touch-size), 14%);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     border-radius: 50%;
@@ -304,7 +298,7 @@ DARUMA
 #daruma div::after {
     content: "";
     position: absolute;
-    inset: 23%;
+    inset: 20%;
     background-color: #302722;
     border-radius: 50%;
     opacity: 0;
@@ -473,7 +467,7 @@ FOOTER
 -------------------------------------------------------------------
 */
 footer {
-    padding-block: 0.375rem;
+    padding-block: 1rem;
     border-top: 1px solid var(--border-color);
     color: var(--muted-color);
     font-size: 0.8125rem;
