@@ -7,7 +7,7 @@ import { initServiceWorker } from "./service-worker-registration.js";
 Variables
 ---------------------------------------------------------------------------------------------------*/
 const USE_SERVICE_WORKER = true;
-const SERVICE_WORKER_VERSION = "2026-12-13-v2";
+const SERVICE_WORKER_VERSION = "2026-12-13-v3";
 const AUTO_RELOAD_ON_SW_UPDATE = false;
 
 const daruma = document.querySelector("#daruma img");
