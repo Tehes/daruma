@@ -28,6 +28,17 @@ const VERSION = new URL(self.location).searchParams.get("v") || "default";
 const CACHE_PREFIX = `${PROJECT_SLUG}-cache-`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 
+// Keep in sync with #colorSelector so unselected colors also work offline.
+const DARUMA_SVGS = [
+	"svg/daruma-red.svg",
+	"svg/daruma-white.svg",
+	"svg/daruma-yellow.svg",
+	"svg/daruma-green.svg",
+	"svg/daruma-pink.svg",
+	"svg/daruma-gold.svg",
+	"svg/daruma-black.svg",
+];
+
 // Define allowed origins for caching
 const ALLOWED_ORIGINS = new Set([
 	self.location.origin,
@@ -36,8 +47,16 @@ const ALLOWED_ORIGINS = new Set([
 	// add more if needed
 ]);
 
-self.addEventListener("install", () => {
-	self.skipWaiting();
+async function cacheDarumaSvgs() {
+	const requests = DARUMA_SVGS.map((path) =>
+		new Request(new URL(path, self.registration.scope), { cache: "reload" })
+	);
+	const cache = await caches.open(CACHE_NAME);
+	await cache.addAll(requests);
+}
+
+self.addEventListener("install", (event) => {
+	event.waitUntil(cacheDarumaSvgs().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("message", (event) => {
