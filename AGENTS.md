@@ -365,6 +365,15 @@ When making changes, always provide:
 - SVGs may be used inline or via `<img>`, following existing project patterns.
 - Do not introduce build-time asset processing or optimization steps.
 
+### Favicon and App Icon Design
+
+- Keep the two [Daruma icon designs](README.md#favicons-and-app-icons) separate.
+- Use only `icons/favicon.svg` for browser tabs. Fill most of the canvas and simplify details
+  that disappear at 16×16 pixels. Check contrast on light and dark tabs at 16×16 and 32×32.
+- Keep `icons/app-icon.svg` square with an opaque, edge-to-edge background and no rounded corners.
+  Check the Daruma under a circular mask and keep essential details inside a centered circle
+  with a diameter of 80% of the icon width. Export both PNGs directly from this SVG.
+
 ---
 
 ## Git Workflow (Scope)

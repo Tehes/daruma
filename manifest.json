@@ -5,14 +5,21 @@
     "description": "Set a goal, fill in one eye of your digital Daruma to get started, and fill in the second when you reach it.",
     "icons": [
         {
-            "src": "icons/favicon.svg",
+            "src": "icons/app-icon.svg",
             "type": "image/svg+xml",
-            "sizes": "any"
+            "sizes": "any",
+            "purpose": "any maskable"
         },
         {
-            "src": "icons/180x180.png",
+            "src": "icons/192x192.png",
             "type": "image/png",
-            "sizes": "180x180"
+            "sizes": "192x192"
+        },
+        {
+            "src": "icons/512x512.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any maskable"
         }
     ],
     "start_url": "./",

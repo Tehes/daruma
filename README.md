@@ -29,6 +29,16 @@ Anonymous usage statistics are collected via Umami Analytics, but no personal da
 - Browser localStorage for persistence
 - Web Share API when available
 
+## Favicons and app icons
+
+- `icons/favicon.svg` uses a simplified red Daruma for browser tabs and bookmarks.
+  Check it at 16×16 and 32×32 pixels on light and dark backgrounds.
+- `icons/app-icon.svg` keeps the full Daruma on an opaque cream background that fills the square.
+  Keep the doll inside the centered circle measuring 80% of the icon width. The OS applies the mask.
+- Export `icons/192x192.png` and `icons/512x512.png` directly from `app-icon.svg`.
+  The 192×192 PNG doubles as the Apple touch icon and uses the default manifest purpose of `any`.
+  The app SVG and 512×512 PNG use `any maskable`.
+
 ## License and usage
 
 This project is source-available, not open source.
